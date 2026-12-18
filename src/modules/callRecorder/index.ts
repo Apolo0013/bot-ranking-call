@@ -1,6 +1,7 @@
 import { GuildMember, VoiceState } from "discord.js"
 import { getStateVoice, addUserInDb, setTimeCallUser } from "./service/callRecorder.service"
 import { UserOnCall } from "./types"
+import { callRecorderRepository } from "./callRecorder.repository"
 
 export class CallRecorder {
     // Essa Lista vai os estado de voice dos usuario em call.
@@ -23,13 +24,12 @@ export class CallRecorder {
         //registrando o mesmo, se existi nao vai duplicar, por causa do Map<>
         await this.registerUser(member) // registrando o usuario
         const state = getStateVoice(before, after) 
-        console.log(state)
         switch (state) {
             case "ENTRA_EM_CALL":
-                this.joinedCall(id)
+                await this.joinedCall(id)
                 break
             case "SAIU_DA_CALL":
-                this.leaveCall(id)
+                await this.leaveCall(id) /// tava sem await
                 break
             case "TROCOU_DE_CALL":
                 break
@@ -42,9 +42,11 @@ export class CallRecorder {
         * Vai manipular {@link UserOnCall} coloca setando inicio de tempo adentrado na call
         * @param { string } id ID do usuario
     */
-    private joinedCall(id: string) {
+    private async joinedCall(id: string) {
+        const data = await callRecorderRepository.getAllUsers()
         if (!this.usersOnCall.get(id)) return // caso ele nao exista
         const now = Date.now() // pegando a hora que ele entrou
+        console.log("NOW EM ENTRA CALL: " + now)
         this.usersOnCall.set(id,
             {
                 ...this.usersOnCall.get(id)!,
@@ -59,14 +61,21 @@ export class CallRecorder {
     */
     private async leaveCall(id: string) {
         const data = this.usersOnCall.get(id)
-        if (!data) return // caso nao exista.
+        if (!data || !data.joinedCall) return // caso nao exista.
         const joinedCall = data.joinedCall
         const now = Date.now() // tempo atual
         const timeTotal = now - joinedCall // tempo total na call
         //excluir ele da lista temporaria
         this.usersOnCall.delete(id)
+        /*
+        console.log(data)
+        console.log("JOINED: " + joinedCall)
+        console.log("NOW: " + now)
+        console.log("TIME TOTAL: "+ timeTotal)
+        console.log("ADD: " + timeTotal)
+        */
+        //
         //agregar ao banco de dados
-        console.log(timeTotal)
         await setTimeCallUser({
             id_discord: id,
             timeTotal: timeTotal
@@ -80,13 +89,15 @@ export class CallRecorder {
     */
     private async registerUser(member: GuildMember) {
         if (this.usersOnCall.get(member.id)) return // caso exista
+        console.log(this.usersOnCall)
+        console.log("REGISTRANDO: " + member.user.username)
         //add na lista temporaria
         this.usersOnCall.set(
             member.id,
             {
                 id_discord: member.id,
-                joinedCall: 0,
-                name: member.displayName
+                joinedCall: null,
+                name: member.user.username
             }
         )
         //add na db

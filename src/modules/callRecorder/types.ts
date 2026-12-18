@@ -8,7 +8,7 @@ export type ResultGetStateVoice =
 export type UserOnCall = {
     id_discord: string, // ID do usuario dentro do discord
     name: string, // nome dele
-    joinedCall: number // o tempo exato que ele entrou na call
+    joinedCall: number | null// o tempo exato que ele entrou na call
 }
 
 export interface OptionsAddUser {

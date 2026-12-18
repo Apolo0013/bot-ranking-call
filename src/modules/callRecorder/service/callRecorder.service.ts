@@ -33,7 +33,7 @@ export async function addUserInDb(member: GuildMember) {
     const existUser = await callRecorderRepository.userExist(id) // este usuario ja existi?
     if (existUser) return
     await callRecorderRepository.addUser({
-        name: member.displayName, // Nome do usuario
+        name: member.user.username, // Nome do usuario
         call_time: 0, // 0ms padrao
         id_discord: id // id do usuario
     })

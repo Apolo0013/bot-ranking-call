@@ -69,6 +69,21 @@ class CallRecorderRepository
     }
 
     /**
+     *  Essa funcao vai pegar todos os usuarios
+    */
+    public async getAllUsers(): Promise<DataUserDB[]> {
+        try {
+            const result = await pool.query("SELECT * FROM users;")
+            return result.rows as DataUserDB[]
+        }
+        catch (error) {
+            console.log("REPOSITORY: ERROR EM getAllUsers")
+            console.error(error)
+            return []
+        }
+    }
+
+    /**
         * Essa funcao vai set tempo em call_time no usuario
         * @param { string } id_discord ID do discord
         * @param { number } timeTotal o tempo que sera agregado
