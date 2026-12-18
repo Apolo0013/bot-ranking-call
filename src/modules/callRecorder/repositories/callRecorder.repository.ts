@@ -1,12 +1,7 @@
-import { pool } from "../../repository/conection";
-import { OptionsAddUser, OptionsSetTimeCall } from "./types";
+import { pool } from "../../../repository/conection";
+import { DataUserDB } from "../types/repository";
+import { OptionsAddUser, OptionsSetTimeCall } from "../types/service";
 
-type DataUserDB = {
-    id: number,
-    id_discord: string,
-    name: string,
-    call_time: number
-}
 
 //Esse Arquivo é especialmente para manipulacao do banco ded dados relacionada a este dominio
 class CallRecorderRepository

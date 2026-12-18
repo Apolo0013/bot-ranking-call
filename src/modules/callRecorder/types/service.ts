@@ -4,13 +4,6 @@ export type ResultGetStateVoice =
     "TROCOU_DE_CALL"    |    
     "ERROR"
 
-    
-export type UserOnCall = {
-    id_discord: string, // ID do usuario dentro do discord
-    name: string, // nome dele
-    joinedCall: number | null// o tempo exato que ele entrou na call
-}
-
 export interface OptionsAddUser {
     id_discord: string, // id do discor
     name: string,

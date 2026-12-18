@@ -18,10 +18,10 @@ User(
 - [X] Detectar entrada em canal de voz
 - [X] Detectar saída de canal de voz
 - [X] Detectar troca de canal
-- [ ] Registrar início e fim da sessão no banco
-- [ ] Calcular duração usando timestamps
-- [ ] Impedir sessões duplicadas
-- [ ] Recuperar sessões abertas após reiniciar o bot
+- [X] Registrar início e fim da sessão no banco
+- [X] Calcular duração usando timestamps
+- [X] Impedir sessões duplicadas
+- [ ] Recuperar sessões abertas após reiniciar o bot // Faca
 
 ## 3. Comandos básicos
 - [ ] /horas — consultar tempo total
@@ -87,3 +87,6 @@ Registrar entrada, saída e troca de canal, persistindo tudo no PostgreSQL sem d
     - Aqui
 
 - Fazendo os registro de tempo
+
+**DATA 17/12/2026**
+- Criar slash comandos

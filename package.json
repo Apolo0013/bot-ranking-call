@@ -7,7 +7,7 @@
         "dev": "tsx watch src/index.ts",
         "build": "tsc",
         "start": "node dist/index.js",
-        "deploy:commands": "tsx src/scripts/deploy-commands.ts"
+        "deploy:commands": "tsx src/deploy/slash-command.deploy.ts"
     },
     "keywords": [],
     "author": "",

@@ -1,6 +1,6 @@
 import { GuildMember, ReactionUserManager } from "discord.js"
-import { OptionsSetTimeCall, ResultGetStateVoice } from "../types"
-import { callRecorderRepository } from "../callRecorder.repository"
+import { OptionsSetTimeCall, ResultGetStateVoice } from "../types/service"
+import { callRecorderRepository } from "../repositories/callRecorder.repository"
 
 /**
  *  Essa funcao vai pegar o estado atual do playeer, beseada nos estados antes e depois
