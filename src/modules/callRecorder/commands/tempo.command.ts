@@ -1,21 +1,28 @@
 import { SlashCommandBuilder } from "discord.js";
 import { DataSlashCommand } from "../types/commands";
-import { client } from "../../../client";
+import { BotClient } from "../../../client";
+import { getUserTimeTotal } from "../service/callRecorder.service";
 
-export async function registerCommandTempo(): Promise<DataSlashCommand> {
-    const name = 'tempo'
 
-    const tempoCommand: DataSlashCommand = {
-        data: new SlashCommandBuilder()
-            .setName("tempo")
-            .setDescription("Mostra o tempo acumulado em call")
-        ,
-        execute: async () => {
-            console.log('fodasi')
-        }
+const name = 'tempo'
+
+export const tempoCommand: DataSlashCommand = {
+    data: new SlashCommandBuilder()
+        .setName("tempo")
+        .setDescription("Mostra o tempo acumulado em call")
+    ,
+    execute: async (interaction) => {
+        const content = await getUserTimeTotal(interaction.user.id)
+        await interaction.reply(content)
     }
-    console.log("CHAMADO")
+}
+
+/**
+ *  Essa funcao vai registrar e retorna dados do comando
+ *  @return { Promise<DataSlashCommand> }
+*/
+export async function registerCommandTempo(client?: BotClient): Promise<DataSlashCommand> {
     //ADD o comando no bot
-    client.addCommand(name, tempoCommand)
+    if (client) client.addCommand(name, tempoCommand)
     return tempoCommand
 }

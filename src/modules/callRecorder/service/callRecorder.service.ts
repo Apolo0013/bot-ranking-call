@@ -1,6 +1,7 @@
 import { GuildMember, ReactionUserManager } from "discord.js"
 import { OptionsSetTimeCall, ResultGetStateVoice } from "../types/service"
 import { callRecorderRepository } from "../repositories/callRecorder.repository"
+import { convertMsInString } from "../../../shared/utils"
 
 /**
  *  Essa funcao vai pegar o estado atual do playeer, beseada nos estados antes e depois
@@ -49,3 +50,17 @@ export async function setTimeCallUser(options: OptionsSetTimeCall) {
     if (!await callRecorderRepository.userExist(options.id_discord)) return
     await callRecorderRepository.setCallTimeUser(options)
 }
+
+
+/**
+    * Essa funcao vai retorna o tempo total do usuario dentro da call
+    * @param { string } id_discord ID do usuario do discord
+*/
+export async function getUserTimeTotal(id_discord: string): Promise<string>  {
+    // pegar dados do usuario por id
+    const dataUser = await callRecorderRepository.getDataUser(id_discord)
+    // caso retorno nulo
+    if (!dataUser) return ''
+    const formatTime = convertMsInString(dataUser.call_time)
+    return formatTime.finalTime
+}       

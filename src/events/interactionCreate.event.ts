@@ -1,9 +1,19 @@
 import { client } from "../client";
 
-client.on("interactionCreate", (interaction) => {
+client.on("interactionCreate", async (interaction) => {
     if (interaction.isChatInputCommand()) {
-        console.log(interaction.commandName)
+        // Nome do comando
+        const commandName = interaction.commandName
+        // pegando os comandos registrar juntamente com execute dentro dele.
         const commands = client.getCommands()
-        console.log(commands)
+        // pegando o exercutavel do commando
+        // Exemplo: {tempo: {data:..., execute: () => void}} commandName = 'tempo' 
+        const data = commands.get(commandName)
+        if (data) {
+            await data.execute(interaction).catch((err) => {
+                console.log(`COMANDO \`${commandName}\` DEU ERROR`)
+                console.error(err)
+            })
+        }
     }
 })

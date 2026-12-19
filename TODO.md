@@ -90,3 +90,7 @@ Registrar entrada, saída e troca de canal, persistindo tudo no PostgreSQL sem d
 
 **DATA 17/12/2026**
 - Criar slash comandos
+**DATA 18/12/2026**
+- Mostrar o tempo total do usuario dentro da call
+- com /tempo, 
+

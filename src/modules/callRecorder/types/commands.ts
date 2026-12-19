@@ -1,6 +1,6 @@
-import { SlashCommandBuilder } from "discord.js"
+import { ChatInputCommandInteraction, SlashCommandBuilder } from "discord.js"
 
 export type DataSlashCommand = {
     data: SlashCommandBuilder,
-    execute: () => Promise<void>
+    execute: (e: ChatInputCommandInteraction) => Promise<void>
 }
